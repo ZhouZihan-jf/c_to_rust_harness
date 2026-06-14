@@ -1,0 +1,20 @@
+# Template: C++ Virtual Base Class → Rust Trait
+
+## Input
+- C++ header: {{ cpp_source }}
+- Base class name: {{ base_class_name }}
+- Derived classes: {{ derived_classes }}
+
+## Translation Rules
+1. Pure virtual methods (`virtual ... = 0`) → required trait methods.
+2. Virtual methods with default implementation → trait methods with default bodies.
+3. Destructors → Drop if resource cleanup is needed.
+4. Member variables → fields in implementing structs.
+5. `const` methods → `&self`; non-const methods → `&mut self`.
+6. Error returns (`int` + `errno`) → `Result<(), {ErrorType}>`.
+
+## Output
+1. `pub trait {{ TraitName }}` with all methods documented.
+2. Type mapping table.
+3. Example implementation for each derived class.
+4. Unit tests.

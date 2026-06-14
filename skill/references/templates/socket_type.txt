@@ -1,0 +1,20 @@
+# Template: C++ Socket Subclass → Rust Trait Implementation
+
+## Input
+- Base socket interface: {{ base_source }}
+- Specific socket source: {{ cpp_source }}
+- Helper classes used by this socket.
+
+## Translation Rules
+1. `class X_t : public socket_base_t` → `pub struct X` + `impl Socket for X`.
+2. `xsend`/`xrecv` overrides → trait method impls.
+3. `xattach_pipe`/`xpipe_terminated` → trait methods.
+4. `xsetsockopt`/`xgetsockopt` → trait methods.
+5. Member objects → struct fields.
+6. Pipe operations → typed handles (`Arc<Pipe>`), not raw pointers.
+
+## Output
+1. Socket struct definition.
+2. `impl Socket for X`.
+3. Constructor and Drop.
+4. Unit and integration tests.

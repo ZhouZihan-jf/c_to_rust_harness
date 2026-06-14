@@ -1,0 +1,16 @@
+# Template: C++ Platform #ifdef → Rust #[cfg]
+
+## Input
+- C++ source with #ifdef blocks: {{ cpp_source }}
+
+## Translation Rules
+1. `#ifdef PLATFORM` → `#[cfg(target_os = "...")]`.
+2. `#if defined(A) && defined(B)` → `#[cfg(all(...))]`.
+3. `#if defined(A) || defined(B)` → `#[cfg(any(...))]`.
+4. `#ifndef A` → `#[cfg(not(...))]`.
+5. Feature flags go in `Cargo.toml [features]`.
+
+## Output
+1. Rewritten `#[cfg]` modules.
+2. `Cargo.toml` feature section.
+3. Cross-platform compile verification commands.

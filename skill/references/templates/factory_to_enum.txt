@@ -1,0 +1,17 @@
+# Template: C++ Factory Switch → Rust Enum Dispatch
+
+## Input
+- C++ factory function: {{ cpp_source }}
+- Type constants and corresponding structs.
+
+## Translation Rules
+1. Type constants → `#[repr(i32)]` enum.
+2. `switch` → `match` constructing enum variants.
+3. Public interface → trait implemented on the enum.
+4. Error returns → `Result<Self, {ErrorType}>`.
+
+## Output
+1. `{{ EnumName }}` enum.
+2. `{{ TraitName }}` trait.
+3. Trait impl with dispatch match.
+4. Unit tests.

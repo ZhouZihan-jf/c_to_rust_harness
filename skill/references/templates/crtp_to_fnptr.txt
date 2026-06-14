@@ -1,0 +1,18 @@
+# Template: C++ CRTP State Machine → Function Pointer Struct
+
+## Input
+- CRTP base class: {{ base_source }}
+- Derived implementation: {{ derived_source }}
+
+## Translation Rules
+1. CRTP template → concrete struct.
+2. Member function pointer `void (T::*step_t)()` → `fn(&mut Self)`.
+3. `static_cast<T*>(this)` → no longer needed.
+4. Each state method → independent function.
+5. `encode()`/`decode()` main loop → struct method calling current state pointer.
+
+## Output
+1. Struct with function pointer field.
+2. State functions.
+3. Main loop.
+4. Round-trip codec tests + byte-compatible tests.

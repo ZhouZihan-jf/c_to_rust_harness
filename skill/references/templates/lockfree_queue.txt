@@ -1,0 +1,27 @@
+# Template: C++ Lock-Free Queue → Rust AtomicPtr Protocol
+
+## Input
+- C++ yqueue/ypipe source: {{ cpp_source }}
+- atomic_ptr source if separate.
+
+## Translation Rules
+1. MUST preserve the C/E/F/R/W pointer protocol:
+   - `c`: commit pointer (atomic)
+   - `e`: end pointer
+   - `f`: flush boundary
+   - `r`: reader prefetch
+   - `w`: writer unflushed position
+2. `flush()` MUST return `false` when reader is sleeping (CAS failure on `c`).
+3. `check_read()` MUST use CAS to prefetch from `c` and set `c` to NULL.
+4. Map memory orders exactly:
+   - acquire → Acquire
+   - release → Release
+   - acq_rel → AcqRel
+5. Use `loom` or `crossbeam` only if the protocol semantics are preserved.
+
+## Output
+1. `Chunk<T>` and `ChunkedQueue<T>` structs.
+2. `LockFreePipe<T>` with correct `flush`/`check_read`.
+3. Memory-order comments.
+4. `loom` concurrency tests.
+5. Criterion benchmark.

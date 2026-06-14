@@ -1,0 +1,16 @@
+# Template: C++ Tagged Union → Rust Enum
+
+## Input
+- C++ source: {{ cpp_source }}
+
+## Translation Rules
+1. `enum type_t` → Rust enum variants.
+2. `union args_t` → variant payload fields.
+3. All `switch(type)` → exhaustive `match`.
+4. Pointer fields → `Option<Box<T>>` or `Arc<T>`.
+5. Ensure `Send + Sync` for all fields.
+
+## Output
+1. `pub enum {{ EnumName }}` definition.
+2. Dispatch function.
+3. Unit tests for each variant.
