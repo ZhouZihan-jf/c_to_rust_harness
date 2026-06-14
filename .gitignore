@@ -27,3 +27,7 @@ Thumbs.db
 analysis.json
 report.json
 diagnosis.json
+lessons.md
+
+# Design docs (development artifacts, not deliverables)
+docs/
